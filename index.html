@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take America Back | The Restoration</title>
+    <meta name="description" content="The Citizen Servant Leaders' Movement to Rebuild America, Together.">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Take America Back | The Restoration">
+    <meta property="og:description" content="The Citizen Servant Leaders' Movement to Rebuild America, Together.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1442522716538-40995d3923c7?q=80&w=1200">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Take America Back | The Restoration">
+    <meta name="twitter:description" content="The Citizen Servant Leaders' Movement to Rebuild America, Together.">
+
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#020F1D">
+
+    <!-- Preconnect to external resources for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://unpkg.com">
+
+    <!-- Google Fonts: Merriweather (Serif) & Inter (Sans-Serif) & Oswald (Display) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&family=Oswald:wght@500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* 1. COLOR PALETTE */
+            --color-primary: #020F1D;
+            /* Deepest Navy (almost black) */
+            --color-accent: #B22234;
+            /* Old Glory Red */
+            --color-accent-bright: #E0162B;
+            /* Bright Signal Red */
+            --color-white: #ffffff;
+            --color-gold: #C6A87C;
+            /* Antique Gold */
+
+            /* 2. TYPOGRAPHY */
+            --font-serif: 'Merriweather', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Oswald', sans-serif;
+        }
+
+        /* Base Settings */
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-primary);
+            background-color: var(--color-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* UTILITIES */
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        .font-serif {
+            font-family: var(--font-serif);
+        }
+
+        .text-gold {
+            color: var(--color-gold);
+        }
+
+        /* SCROLL STORYTELLING */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VIDEO BACKGROUNDS */
+        .video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .video-wrapper video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(2, 15, 29, 0.3) 0%, rgba(2, 15, 29, 0.8) 100%);
+            z-index: 1;
+        }
+
+        /* GLASSMORPHISM */
+        .glass-nav {
+            background: rgba(2, 15, 29, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* BUTTONS */
+        .btn-cinematic {
+            position: relative;
+            background: var(--color-accent);
+            color: white;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-cinematic:hover {
+            background: var(--color-accent-bright);
+            box-shadow: 0 0 30px rgba(224, 22, 43, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* CARD 3D EFFECT */
+        .card-3d {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-5px) rotateX(2deg);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* TEXT STROKE */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+            /* Increased opacity for better legibility */
+            color: transparent;
+        }
+
+        .text-stroke-dark {
+            -webkit-text-stroke: 1px rgba(2, 15, 29, 0.1);
+            color: transparent;
+        }
+
+        /* SEPARATOR LINE */
+        .story-line {
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--color-gold), transparent);
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#prologue"
+        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-[var(--color-primary)] focus:px-4 focus:py-2 focus:font-bold">
+        Skip to main content
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 transition-all duration-500 glass-nav" id="navbar" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-24">
+                <a href="#" class="group flex items-center gap-1">
+                    <!-- LOGO RECREATION: Red Star + TAB -->
+                    <div class="relative flex items-center">
+                        <!-- Red Star Icon -->
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-14 h-14 text-[var(--color-accent)] mr-1">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+
+                        <!-- TAB Text with 'Star in A' Effect -->
+                        <div class="relative flex items-center justify-center">
+                            <span
+                                class="font-display font-bold text-5xl tracking-tighter text-white leading-none">TAB</span>
+                            <!-- The Star 'Cutout' inside the A (Color matches dark bg to simulate transparency) -->
+                            <svg viewBox="0 0 24 24" fill="currentColor"
+                                class="absolute top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 text-[#020F1D]">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:block ml-3 border-l border-white/20 pl-3">
+                        <span class="block text-white font-display font-bold text-lg leading-none tracking-widest">TAKE
+                            AMERICA BACK</span>
+                        <span
+                            class="block text-gray-400 text-[9px] uppercase tracking-[0.15em] group-hover:text-[var(--color-accent)] transition-colors">The
+                            Citizen Servant Leaders' Movement</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#prologue"
+                        class="text-xs font-bold text-gray-300 hover:text-white uppercase tracking-widest transition-colors">The
+                        Call</a>
+                    <a href="#conflict"
+                        class="text-xs font-bold text-gray-300 hover:text-white uppercase tracking-widest transition-colors">The
+                        Conflict</a>
+                    <a href="#plan"
+                        class="text-xs font-bold text-gray-300 hover:text-white uppercase tracking-widest transition-colors">The
+                        Plan</a>
+                    <a href="#guide"
+                        class="text-xs font-bold text-gray-300 hover:text-white uppercase tracking-widest transition-colors">The
+                        Guide</a>
+                    <a href="#join" class="btn-cinematic px-8 py-3 text-sm">Join The Movement</a>
+                </div>
+
+                <button class="md:hidden text-white" id="mobile-menu-btn" aria-expanded="false"
+                    aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu" class="w-8 h-8" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden bg-[#020F1D] border-t border-white/10 p-6 space-y-4 absolute w-full"
+            role="menu">
+            <a href="#prologue" class="mobile-nav-link block text-gray-300 text-lg font-display uppercase"
+                role="menuitem">The Call</a>
+            <a href="#conflict" class="mobile-nav-link block text-gray-300 text-lg font-display uppercase"
+                role="menuitem">The Conflict</a>
+            <a href="#plan" class="mobile-nav-link block text-gray-300 text-lg font-display uppercase"
+                role="menuitem">The Plan</a>
+            <a href="#guide" class="mobile-nav-link block text-gray-300 text-lg font-display uppercase"
+                role="menuitem">The Guide</a>
+            <a href="#join"
+                class="mobile-nav-link block w-full text-center bg-[var(--color-accent)] py-4 text-white font-bold uppercase font-display tracking-widest"
+                role="menuitem">Join
+                Now</a>
+        </div>
+    </nav>
+
+    <!-- CHAPTER 1: THE PROLOGUE (HERO) -->
+    <!-- MAIN CONTENT -->
+    <main>
+        <section id="prologue"
+            class="relative h-screen min-h-[700px] w-full flex items-center justify-center overflow-hidden"
+            aria-labelledby="hero-title">
+            <!-- Video Background with Image Fallback -->
+            <div class="video-wrapper bg-cover bg-center"
+                style="background-image: url('https://images.unsplash.com/photo-1442522716538-40995d3923c7?q=80&w=2070');">
+                <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+                    <!-- High-Reliability Flag Source -->
+                    <source src="https://cdn.pixabay.com/video/2022/10/05/133611-757656641_large.mp4" type="video/mp4">
+                </video>
+                <!-- Overlay to ensure text readability -->
+                <div class="video-overlay"
+                    style="background: linear-gradient(180deg, rgba(2,15,29,0.3) 0%, rgba(2,15,29,0.7) 100%);"></div>
+                <!-- Vignette reduced opacity -->
+                <div
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#020F1D_100%)] opacity-50">
+                </div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+                <div class="reveal active space-y-6">
+
+                    <h1 id="hero-title"
+                        class="font-display font-black text-6xl md:text-8xl lg:text-9xl leading-[0.85] text-white tracking-tighter drop-shadow-2xl">
+                        TAKE <br />
+                        <span class="text-stroke" aria-label="America">AMERICA</span> <br />
+                        <span class="text-[var(--color-accent)]">BACK</span>
+                    </h1>
+
+                    <div
+                        class="max-w-2xl mx-auto mt-8 border-l-4 border-[var(--color-accent)] pl-6 text-left md:text-center md:border-l-0 md:border-t-4 md:pt-6">
+                        <p class="text-xl md:text-2xl font-serif text-gray-200 italic leading-relaxed">
+                            "Freedom didn't come from politicians. It came from citizens who stood up when it mattered."
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-6 mt-12">
+                        <a href="#join" class="btn-cinematic px-10 py-5 text-lg shadow-2xl shadow-red-900/20">
+                            Answer The Call
+                        </a>
+                        <a href="#video"
+                            class="group flex items-center justify-center gap-3 px-8 py-5 text-white font-display font-bold uppercase tracking-widest hover:text-[var(--color-gold)] transition-colors">
+                            <div
+                                class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center group-hover:border-[var(--color-gold)] group-hover:scale-110 transition-all">
+                                <i data-lucide="play" class="w-4 h-4 fill-current ml-1"></i>
+                            </div>
+                            Watch The Manifesto
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 reveal active"
+                style="transition-delay: 500ms">
+                <span class="text-[10px] uppercase tracking-[0.4em] text-white/50">Scroll to Begin</span>
+                <div class="w-[1px] h-16 bg-gradient-to-b from-white to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2: THE AWAKENING (MISSION) -->
+        <section id="awakening" class="py-32 bg-white relative">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col items-center text-center">
+                    <div class="story-line mb-8 reveal"></div>
+
+                    <h2
+                        class="reveal text-4xl md:text-6xl font-display font-bold text-[var(--color-primary)] mb-12 uppercase leading-none">
+                        This is not a Campaign.<br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-gray-500">It
+                            is a Restoration.</span>
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-16 items-center text-left reveal">
+                        <div class="relative">
+                            <div
+                                class="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-[var(--color-accent)]">
+                            </div>
+                            <p class="text-2xl md:text-3xl font-serif font-light leading-relaxed text-gray-800">
+                                We are builders, not bystanders. The era of lobbyist-led America is over.
+                            </p>
+                            <div class="mt-8 flex items-center gap-4">
+                                <div class="h-[2px] w-12 bg-[var(--color-accent)]"></div>
+                                <p class="text-sm font-bold uppercase tracking-widest text-[var(--color-primary)]">
+                                    Citizen
+                                    Servant Leaders</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                                We’re not waiting for establishment politicians to save us. We know better now. This
+                                movement is grounded in the principle that leadership is service, not status. Power is
+                                earned through integrity, not position.
+                            </p>
+                            <p class="text-lg font-bold text-[var(--color-primary)]">
+                                America rises when her citizens lead.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3: THE CONFLICT (PROBLEM) -->
+        <section id="conflict" class="relative py-40 bg-[#121212] overflow-hidden">
+            <!-- Decoration: Subtle Gradient instead of Video for readability -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#121212] via-[#1a1a1a] to-[#0a0a0a]"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-20">
+
+                    <!-- Sticky Narrative Text -->
+                    <div class="md:w-1/3 sticky top-32 h-fit reveal">
+                        <h2 class="text-5xl md:text-7xl font-display font-bold text-white mb-8 uppercase leading-[0.9]">
+                            The System <br>
+                            <span class="text-[var(--color-accent)]">Is Broken.</span>
+                        </h2>
+                        <p class="text-xl text-gray-400 font-serif italic mb-10 leading-relaxed">
+                            "If the system hasn’t worked for the people in decades, it’s not broken. It’s working
+                            exactly as
+                            designed — just not for us."
+                        </p>
+                        <a href="#plan"
+                            class="inline-block text-white text-xs font-bold uppercase tracking-[0.2em] border-b-2 border-white/20 pb-2 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all">
+                            See The Solution
+                        </a>
+                    </div>
+
+                    <!-- Scrolling Cards -->
+                    <div class="md:w-2/3 space-y-6">
+                        <!-- Card 1 -->
+                        <div class="bg-[#1E1E1E] border border-white/5 p-10 card-3d reveal shadow-xl rounded-sm">
+                            <div class="flex items-start justify-between mb-6">
+                                <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wide">Crushing
+                                    Costs</h3>
+                                <i data-lucide="trending-down" class="w-6 h-6 text-[var(--color-accent)]"></i>
+                            </div>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                Cost of living strangling the middle class. Inflation isn't an accident; it's a transfer
+                                of
+                                wealth from your family to the political elite.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-[#1E1E1E] border border-white/5 p-10 card-3d reveal shadow-xl rounded-sm">
+                            <div class="flex items-start justify-between mb-6">
+                                <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wide">Debt
+                                    Chains
+                                </h3>
+                                <i data-lucide="lock" class="w-6 h-6 text-[var(--color-accent)]"></i>
+                            </div>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                Student debt and medical bills chaining entire generations. A nation cannot be free if
+                                its
+                                citizens are indentured servants to banks.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-[#1E1E1E] border border-white/5 p-10 card-3d reveal shadow-xl rounded-sm">
+                            <div class="flex items-start justify-between mb-6">
+                                <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wide">The
+                                    Silence
+                                </h3>
+                                <i data-lucide="mic-off" class="w-6 h-6 text-[var(--color-accent)]"></i>
+                            </div>
+                            <p class="text-gray-400 text-lg leading-relaxed">
+                                Political elites talking down to the people who pay for everything. They ignore your
+                                vote,
+                                censor your speech, and spend your money.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 4: THE BLUEPRINT (PLAN) -->
+        <section id="plan" class="py-32 bg-gray-50 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <h2
+                        class="text-5xl md:text-7xl font-display font-black text-[var(--color-primary)] uppercase tracking-tight">
+                        The Contract<br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-gray-400">With
+                            The Majority</span>
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-1">
+                    <!-- Grid Items with improved legibility -->
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">01</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">
+                            Strong
+                            Economy</h4>
+                        <p class="text-gray-700 font-medium">Low taxes, fast permits, Made-in-USA supply chains.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">02</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">
+                            Secure
+                            Borders</h4>
+                        <p class="text-gray-700 font-medium">Tech-driven enforcement and merit-based immigration.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">03</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">
+                            Affordable Life</h4>
+                        <p class="text-gray-700 font-medium">Transparent healthcare, portable insurance, family
+                            affordability.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">04</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">
+                            Education
+                            That Pays</h4>
+                        <p class="text-gray-700 font-medium">Skills, trades, and accountability for schools.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">05</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">Safe
+                            Communities</h4>
+                        <p class="text-gray-700 font-medium">Back the blue, stop fentanyl, punish repeat offenders.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">06</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">Peace
+                            Through Strength</h4>
+                        <p class="text-gray-700 font-medium">America First diplomacy; no blank checks abroad.</p>
+                    </div>
+                    <div
+                        class="bg-white p-12 border border-gray-200 shadow-sm hover:shadow-lg hover:border-[var(--color-accent)] transition-all group reveal md:col-span-2 lg:col-span-1 lg:col-start-2">
+                        <span
+                            class="text-5xl font-display font-bold text-gray-300 group-hover:text-[var(--color-accent)] transition-colors">07</span>
+                        <h4 class="text-xl font-bold font-display uppercase mt-4 mb-2 text-[var(--color-primary)]">
+                            Freedom
+                            Online & Offline</h4>
+                        <p class="text-gray-700 font-medium">Protect speech, privacy, and due process.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16 reveal">
+                    <a href="#join"
+                        class="inline-block border-b-2 border-[var(--color-primary)] pb-1 font-bold uppercase tracking-widest hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors">
+                        Read The Full Contract Document
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 5: THE GUIDE (LEADERSHIP) -->
+        <section id="guide" class="py-32 bg-[#020F1D] text-white relative overflow-hidden">
+            <!-- Decoration -->
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-accent)]/5 rounded-full blur-3xl">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <!-- Image -->
+                    <div class="lg:w-1/2 reveal">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-[var(--color-accent)] translate-x-4 translate-y-4"></div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974"
+                                alt="Steven Eugene Kuhn - Bronze Star Recipient and Founder of Take America Back movement"
+                                loading="lazy"
+                                class="relative z-10 w-full grayscale contrast-125 hover:grayscale-0 transition-all duration-700 shadow-2xl">
+
+                            <!-- Badge -->
+                            <div
+                                class="absolute -bottom-8 -left-8 bg-white text-[var(--color-primary)] p-10 z-20 shadow-2xl max-w-md border-l-8 border-[var(--color-accent)]">
+                                <p class="font-display font-black uppercase tracking-widest text-2xl mb-2">Steven Eugene
+                                    Kuhn</p>
+                                <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.2em]">Bronze Star
+                                    Recipient
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text -->
+                    <div class="lg:w-1/2 reveal">
+                        <h2 class="text-5xl font-display font-bold mb-8 leading-tight">
+                            A Citizen Who Served. <br>
+                            <span class="text-[var(--color-accent)]">A Builder Who Never Stopped.</span>
+                        </h2>
+
+                        <div class="space-y-8 font-serif text-gray-300 text-lg leading-relaxed">
+                            <p>
+                                "This movement is built from lived experience: war, business, diplomacy, reconstruction,
+                                and
+                                family. I have seen nations fall when citizens sleep, and I have seen them rise when
+                                citizens lead."
+                            </p>
+                        </div>
+
+                        <!-- Updated Metrics: 2 Rows, High Relevance -->
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-10 mt-12 border-t border-white/10 pt-8">
+                            <div class="reveal">
+                                <span
+                                    class="block text-4xl font-display font-bold text-[var(--color-gold)] mb-1">$700M+</span>
+                                <span class="text-xs font-bold text-white uppercase tracking-widest">Value
+                                    Generated</span>
+                            </div>
+                            <div class="reveal">
+                                <span class="block text-4xl font-display font-bold text-[var(--color-gold)] mb-1">Bronze
+                                    Star</span>
+                                <span class="text-xs font-bold text-white uppercase tracking-widest">Combat
+                                    Recipient</span>
+                            </div>
+                            <div class="reveal">
+                                <span class="block text-4xl font-display font-bold text-[var(--color-gold)] mb-1">30
+                                    Years</span>
+                                <span class="text-xs font-bold text-white uppercase tracking-widest">Global
+                                    Leadership</span>
+                            </div>
+                            <div class="reveal">
+                                <span class="block text-4xl font-display font-bold text-[var(--color-gold)] mb-1">4
+                                    Nations</span>
+                                <span class="text-xs font-bold text-white uppercase tracking-widest">Governments
+                                    Advised</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-12">
+                            <a href="#join"
+                                class="btn-cinematic px-8 py-4 inline-block bg-white text-[var(--color-primary)] hover:bg-gray-200">
+                                Join Steven & The Network
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- EPILOGUE: FOOTER -->
+    <footer id="join" class="bg-black text-white py-24 border-t border-white/10 relative" role="contentinfo">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-6xl md:text-8xl font-display font-black uppercase text-white mb-8 tracking-tighter reveal">
+                History Is <br> <span class="text-[var(--color-accent)]">Watching</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto reveal">
+                We are the American Majority. We are the ones who build. Be part of the Citizen Leadership Network
+                today.
+            </p>
+
+            <form class="max-w-md mx-auto space-y-4 reveal" id="signup-form" aria-label="Join the movement signup form">
+                <div>
+                    <label for="signup-name" class="sr-only">Your Name</label>
+                    <input type="text" id="signup-name" name="name" placeholder="Your Name" autocomplete="name" required
+                        class="w-full bg-white/5 border border-white/10 p-4 text-white focus:border-[var(--color-accent)] focus:bg-white/10 outline-none transition-all placeholder:text-gray-600 focus:ring-2 focus:ring-[var(--color-accent)]/50">
+                </div>
+                <div>
+                    <label for="signup-email" class="sr-only">Your Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="Your Email" autocomplete="email"
+                        required
+                        class="w-full bg-white/5 border border-white/10 p-4 text-white focus:border-[var(--color-accent)] focus:bg-white/10 outline-none transition-all placeholder:text-gray-600 focus:ring-2 focus:ring-[var(--color-accent)]/50">
+                </div>
+                <button type="submit"
+                    class="w-full btn-cinematic py-5 text-lg shadow-lg shadow-[var(--color-accent)]/20">
+                    I'm In - Take America Back
+                </button>
+            </form>
+
+            <nav class="mt-20 flex justify-center gap-8 opacity-50" aria-label="Social media links">
+                <a href="#" aria-label="Follow us on Twitter"
+                    class="hover:text-[var(--color-accent)] transition-colors">
+                    <i data-lucide="twitter" class="w-6 h-6" aria-hidden="true"></i>
+                </a>
+                <a href="#" aria-label="Follow us on Facebook"
+                    class="hover:text-[var(--color-accent)] transition-colors">
+                    <i data-lucide="facebook" class="w-6 h-6" aria-hidden="true"></i>
+                </a>
+                <a href="#" aria-label="Follow us on Instagram"
+                    class="hover:text-[var(--color-accent)] transition-colors">
+                    <i data-lucide="instagram" class="w-6 h-6" aria-hidden="true"></i>
+                </a>
+            </nav>
+            <p class="mt-8 text-xs text-gray-600 uppercase tracking-widest">
+                &copy; 2025 Take America Back. Citizen Servant Leaders.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // SCROLL REVEAL ENGINE with reduced motion support
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (prefersReducedMotion) {
+                el.classList.add('active'); // Show immediately for reduced motion
+            } else {
+                observer.observe(el);
+            }
+        });
+
+        // NAV SCROLL - throttled for performance
+        const navbar = document.getElementById('navbar');
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('py-0');
+                    } else {
+                        navbar.classList.remove('py-0');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // MOBILE MENU with accessibility
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', !isHidden);
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking a link
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close mobile menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+                menuBtn.focus();
+            }
+        });
+
+        // Form submission handler (prevent default for demo)
+        const signupForm = document.getElementById('signup-form');
+        if (signupForm) {
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Add your form submission logic here
+                alert('Thank you for joining the movement!');
+                signupForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>
